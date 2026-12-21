@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital clock</title>
+    <link rel="shortcut icon" href="./assets/images/cartoon-alarm-clock-260nw-1193085451.webp" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #000000;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .container{
+        text-align: center;
+        background: #04787e;
+        padding: 20px 50px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+    h1{
+        color: #fff;
+        margin-bottom: 20px;
+    }
+    span{
+        color: #fff;
+        font-size: 50px;
+        font-weight: bold;
+    }
+    #ap{
+        font-size: 30px;
+        vertical-align: super;
+    }
+    </style>
+<body>
+<div class="container">
+<h1>Digital Clock</h1>
+<span id="hrs">HH</span>
+<span>:</span>
+<span id="mins">MM</span>
+<span>:</span>
+<span id="sec">SS</span>
+<span id="ap">PM</span>
+</div> 
+<script>
+    function updateTime() {
+        let hrsEl = document.getElementById("hrs");
+        let minsEl = document.getElementById("mins"); 
+        let secEl = document.getElementById("sec");
+        let apEl = document.getElementById("ap");
+
+        function showTime() {
+            let date = new Date();
+            let hrs = date.getHours();
+            let mins = date.getMinutes();
+            let sec = date.getSeconds();
+            let ap = "AM";
+
+            if (hrs === 0) {
+                hrs = 12;
+            } else if (hrs > 12) {
+                hrs -= 12;
+                ap = "PM";
+            }
+
+            hrsEl.innerText = hrs < 10 ? "0" + hrs : hrs;
+            minsEl.innerText = mins < 10 ? "0" + mins : mins;
+            secEl.innerText = sec < 10 ? "0" + sec : sec;
+            apEl.innerText = ap;
+        }
+
+        setInterval(showTime, 1000);
+        showTime(); 
+    }
+
+    updateTime();
+</script>
+</body>
+</html>
